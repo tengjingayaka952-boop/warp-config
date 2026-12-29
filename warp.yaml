@@ -8,13 +8,16 @@ dns:
   ipv6: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
+  default-nameserver: [223.5.5.5, 119.29.29.29]
   nameserver:
-    - 1.1.1.1
-    - 8.8.8.8
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    - 223.5.5.5
+    - 119.29.29.29
 proxies:
   - name: WARP-1
     type: wireguard
-    server: 162.159.192.214
+    server: 188.114.99.18
     port: 2408
     ip: 172.16.0.2/32
     ipv6: 2606:4700:110:8f05:bcf:e432:c7d5:79e4/128
@@ -25,10 +28,11 @@ proxies:
     udp: true
     mtu: 1280
     remote-dns-resolve: true
-    dns: [1.1.1.1, 8.8.8.8]
+    dns: [1.1.1.1]
+    persistent-keepalive: 5
   - name: WARP-2
     type: wireguard
-    server: 162.159.192.184
+    server: 188.114.98.101
     port: 2408
     ip: 172.16.0.2/32
     ipv6: 2606:4700:110:8f05:bcf:e432:c7d5:79e4/128
@@ -39,10 +43,11 @@ proxies:
     udp: true
     mtu: 1280
     remote-dns-resolve: true
-    dns: [1.1.1.1, 8.8.8.8]
+    dns: [1.1.1.1]
+    persistent-keepalive: 5
   - name: WARP-3
     type: wireguard
-    server: 162.159.192.227
+    server: 188.114.98.116
     port: 2408
     ip: 172.16.0.2/32
     ipv6: 2606:4700:110:8f05:bcf:e432:c7d5:79e4/128
@@ -53,7 +58,8 @@ proxies:
     udp: true
     mtu: 1280
     remote-dns-resolve: true
-    dns: [1.1.1.1, 8.8.8.8]
+    dns: [1.1.1.1]
+    persistent-keepalive: 5
 proxy-groups:
   - name: WARP优选
     type: fallback
@@ -61,5 +67,6 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
 rules:
+  - GEOSITE,cn,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,WARP优选
